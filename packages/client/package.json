@@ -1,7 +1,7 @@
 {
   "name": "@astro-spec/client",
   "version": "0.0.0",
-  "description": "Generate a typed fetch client from an astro-spec OpenAPI document",
+  "description": "Generate a typed client for Astro Actions from an astro-spec OpenAPI document",
   "keywords": [
     "astro",
     "astro-integration",
@@ -22,10 +22,12 @@
   "author": "otoneko.",
   "type": "module",
   "exports": {
-    ".": "./dist/index.mjs",
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
     "./package.json": "./package.json"
   },
-  "types": "./dist/index.d.mts",
   "files": [
     "dist"
   ],
@@ -37,10 +39,19 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astro-spec/openapi": "workspace:^"
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.9.3"
   },
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "bin": {
+    "astro-spec-client": "./dist/bin.mjs"
+  },
+  "devDependencies": {
+    "@astro-spec/core": "workspace:^",
+    "@astro-spec/openapi": "workspace:^",
+    "devalue": "^6.0.4"
   }
 }
