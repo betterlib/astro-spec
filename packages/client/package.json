@@ -4,10 +4,10 @@
   "description": "Generate a typed client for Astro Actions from an astro-spec OpenAPI document",
   "keywords": [
     "astro",
-    "astro-integration",
-    "withastro",
     "openapi",
-    "astro-actions"
+    "astro-actions",
+    "client",
+    "codegen"
   ],
   "homepage": "https://github.com/betterlib/astro-spec/tree/main/packages/client#readme",
   "bugs": {

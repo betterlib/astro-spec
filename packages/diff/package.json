@@ -4,10 +4,10 @@
   "description": "Detect breaking changes between two OpenAPI documents, such as those astro-spec writes",
   "keywords": [
     "astro",
-    "astro-integration",
-    "withastro",
     "openapi",
-    "astro-actions"
+    "astro-actions",
+    "breaking-changes",
+    "ci"
   ],
   "homepage": "https://github.com/betterlib/astro-spec/tree/main/packages/diff#readme",
   "bugs": {

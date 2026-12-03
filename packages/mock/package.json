@@ -4,10 +4,10 @@
   "description": "Mock astro-spec actions and endpoints with MSW, using data generated from the OpenAPI document",
   "keywords": [
     "astro",
-    "astro-integration",
-    "withastro",
     "openapi",
-    "astro-actions"
+    "astro-actions",
+    "msw",
+    "mock"
   ],
   "homepage": "https://github.com/betterlib/astro-spec/tree/main/packages/mock#readme",
   "bugs": {

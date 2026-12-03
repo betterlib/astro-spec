@@ -4,10 +4,10 @@
   "description": "Collect Astro Actions and convert their Zod schemas to JSON Schema",
   "keywords": [
     "astro",
-    "astro-integration",
-    "withastro",
     "openapi",
-    "astro-actions"
+    "astro-actions",
+    "zod",
+    "json-schema"
   ],
   "homepage": "https://github.com/betterlib/astro-spec/tree/main/packages/core#readme",
   "bugs": {

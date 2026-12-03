@@ -31,8 +31,10 @@ The output schema is documentation only: it is not checked against what the hand
 
 ## For integration authors
 
-- `@astro-spec/core/vite` exports `astroSpecVitePlugin`. It provides `virtual:astro-spec/actions` and records the input schema of actions made with plain `defineAction`.
+- `@astro-spec/core/vite` exports `astroSpecVitePlugin`. It provides `virtual:astro-spec/actions` and `virtual:astro-spec/endpoints`, and records the input schema of actions made with plain `defineAction`.
 - `createActionSpecs(server, runtime)` describes every action, with Zod 3 and Zod 4 schemas converted to JSON Schema.
+- `collectPages(modules, pagesDirectory)` and `createEndpointSpecs(pages, runtime)` describe the API routes made with `defineEndpoint` from `@astro-spec/endpoints`.
+- `@astro-spec/core/endpoints` exports the endpoint metadata helpers without importing `astro:actions`, so it also loads outside Vite.
 
 ## License
 
