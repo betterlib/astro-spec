@@ -1,0 +1,44 @@
+{
+  "name": "astro-spec",
+  "version": "0.0.0",
+  "description": "Command line tools for astro-spec: generate a typed client and detect breaking changes in the OpenAPI document of your Astro Actions",
+  "keywords": [
+    "astro",
+    "openapi",
+    "astro-actions",
+    "cli"
+  ],
+  "homepage": "https://github.com/betterlib/astro-spec/tree/main/packages/astro-spec#readme",
+  "bugs": {
+    "url": "https://github.com/betterlib/astro-spec/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/betterlib/astro-spec.git",
+    "directory": "packages/astro-spec"
+  },
+  "license": "MIT",
+  "author": "otoneko.",
+  "type": "module",
+  "bin": {
+    "astro-spec": "./dist/bin.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@astro-spec/client": "workspace:^",
+    "@astro-spec/diff": "workspace:^"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

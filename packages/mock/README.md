@@ -36,7 +36,7 @@ import { HttpResponse } from 'msw'
 
 createMockHandlers(document, {
   overrides: {
-    'user.get': ({ input }) => ({ id: input.id, name: 'Ada', createdAt: new Date() }),
+    'user.get': ({ input }) => ({ id: (input as { id: string }).id, name: 'Ada', createdAt: new Date() }),
     'GET /api/users/{id}': ({ params }) =>
       params.id === 'missing' ? new HttpResponse(null, { status: 404 }) : { id: params.id, name: 'Ada' },
   },

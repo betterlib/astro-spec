@@ -33,6 +33,15 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(msw@3.0.8(@types/node@22.20.7)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.27.7)(yaml@2.9.1)))(vite@8.4.1(@types/node@22.20.7)(esbuild@0.27.7)(yaml@2.9.1))
 
+  packages/astro-spec:
+    dependencies:
+      '@astro-spec/client':
+        specifier: workspace:^
+        version: link:../client
+      '@astro-spec/diff':
+        specifier: workspace:^
+        version: link:../diff
+
   packages/client:
     dependencies:
       openapi-typescript:

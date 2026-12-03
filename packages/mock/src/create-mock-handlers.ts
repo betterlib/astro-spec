@@ -82,7 +82,7 @@ const respond = (value: unknown, devalue: boolean) => {
  * const server = setupServer(
  *   ...createMockHandlers(document, {
  *     overrides: {
- *       'user.get': ({ input }) => ({ id: input.id, name: 'Ada', createdAt: new Date() }),
+ *       'user.get': ({ input }) => ({ id: (input as { id: string }).id, name: 'Ada', createdAt: new Date() }),
  *     },
  *   }),
  * )
