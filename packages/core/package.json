@@ -30,6 +30,10 @@
       "types": "./dist/vite.d.mts",
       "default": "./dist/vite.mjs"
     },
+    "./endpoints": {
+      "types": "./dist/endpoints.d.mts",
+      "default": "./dist/endpoints.mjs"
+    },
     "./package.json": "./package.json"
   },
   "files": [

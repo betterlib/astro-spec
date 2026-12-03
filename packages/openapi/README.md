@@ -1,6 +1,6 @@
 # @astro-spec/openapi
 
-> Generate and serve an OpenAPI 3.1 document for Astro Actions
+> Generate and serve an OpenAPI 3.1 document for Astro Actions and API routes
 
 Describe your [Astro Actions](https://docs.astro.build/en/guides/actions/) with OpenAPI, so mobile apps, other frontends and external services can call them. The Zod schemas you already wrote are the source of truth.
 
@@ -59,6 +59,8 @@ export const server = {
 }
 ```
 
+API routes written with `defineEndpoint` from [`@astro-spec/endpoints`](../endpoints#readme) are added to the same document, after the actions.
+
 ## Options
 
 | Option | Default | Description |
@@ -66,9 +68,9 @@ export const server = {
 | `path` | `'/openapi.json'` | Where the document is served. |
 | `info` | `{ title: 'API', version: '1.0.0' }` | The OpenAPI `info` object. |
 | `servers` | — | The OpenAPI `servers` array. |
-| `exclude` | `[]` | Action names to leave out. `*` matches any characters, so `internal.*` excludes every action under `internal`. |
+| `exclude` | `[]` | Action names and endpoint paths to leave out. `*` matches any characters, so `internal.*` excludes every action under `internal` and `/api/internal/*` every endpoint under that path. |
 | `production` | `false` | Whether the built site serves the document: `false`, `'prerender'` (a static file written at build time) or `'runtime'` (generated per request; needs an adapter). `astro dev` always serves it. |
-| `outputFile` | — | A path relative to the project root to write the document to on `astro build`, for example to commit it or compare it in CI. It is written outside `dist`, so it is not deployed. |
+| `outputFile` | — | A path relative to the project root to write the document to on `astro build`, for example to commit it or compare it in CI. It is written outside `dist`, so it is not deployed. In `astro dev`, `path` still serves the live document, even when this file sits at the same path in the project root. |
 
 ## Calling actions from outside Astro
 

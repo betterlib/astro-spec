@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@astro-spec/core": "workspace:*",
+    "@astro-spec/endpoints": "workspace:*",
     "@astro-spec/openapi": "workspace:*",
     "@astro-spec/toolbar": "workspace:*",
     "@astro-spec/ui": "workspace:*",

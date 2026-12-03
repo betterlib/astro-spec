@@ -11,7 +11,10 @@ export type AstroSpecOptions = {
   /** Defaults to `{ title: 'API', version: '1.0.0' }`. */
   info?: OpenApiInfo
   servers?: OpenApiServer[]
-  /** Action name patterns to leave out of the document, such as `internal.*`. */
+  /**
+   * Patterns to leave out of the document: action names such as `internal.*`, and endpoint
+   * paths such as `/api/internal/*`.
+   */
   exclude?: string[]
   /**
    * Whether the built site serves the document. `astro dev` always serves it.
@@ -36,6 +39,26 @@ const optionsVitePlugin = (options: DocumentOptions) => ({
   resolveId: (id: string) => (id === OPTIONS_MODULE_ID ? `\0${OPTIONS_MODULE_ID}` : undefined),
   load: (id: string) =>
     id === `\0${OPTIONS_MODULE_ID}` ? `export default ${JSON.stringify(options)}` : undefined,
+})
+
+type DevRequest = { url?: string }
+
+// Vite's dev server answers with any file in the project root before Astro sees the request,
+// so an outputFile such as openapi.json would shadow the live document at the same path.
+// The document is served at an internal path, and requests for `path` are sent there first.
+const devPathPlugin = (from: string, to: string) => ({
+  name: 'astro-spec:openapi-dev-path',
+  configureServer(server: {
+    middlewares: {
+      use: (handler: (req: DevRequest, res: unknown, next: () => void) => void) => void
+    }
+  }) {
+    server.middlewares.use((req, _res, next) => {
+      const [pathname, query] = (req.url ?? '').split('?')
+      if (pathname === from) req.url = query === undefined ? to : `${to}?${query}`
+      next()
+    })
+  },
 })
 
 /**
@@ -87,7 +110,15 @@ const astroSpec = ({
           },
         })
         if (command === 'dev') {
-          injectRoute({ pattern: path, entrypoint: '@astro-spec/openapi/route', prerender: false })
+          const base = config.base.replace(/\/$/, '')
+          updateConfig({
+            vite: { plugins: [devPathPlugin(`${base}${path}`, `${base}/${ARTIFACT_PATH}`)] },
+          })
+          injectRoute({
+            pattern: `/${ARTIFACT_PATH}`,
+            entrypoint: '@astro-spec/openapi/route',
+            prerender: false,
+          })
         }
         if (command !== 'build') return
         if (production) {
