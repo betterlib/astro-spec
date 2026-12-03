@@ -1,0 +1,46 @@
+{
+  "name": "@astro-spec/diff",
+  "version": "0.0.0",
+  "description": "Detect breaking changes between two astro-spec OpenAPI documents",
+  "keywords": [
+    "astro",
+    "astro-integration",
+    "withastro",
+    "openapi",
+    "astro-actions"
+  ],
+  "homepage": "https://github.com/betterlib/astro-spec/tree/main/packages/diff#readme",
+  "bugs": {
+    "url": "https://github.com/betterlib/astro-spec/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/betterlib/astro-spec.git",
+    "directory": "packages/diff"
+  },
+  "license": "MIT",
+  "author": "otoneko.",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@astro-spec/openapi": "workspace:^"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@astro-spec/toolbar",
+  "version": "0.0.0",
+  "description": "Try Astro Actions from the Astro Dev Toolbar",
+  "keywords": [
+    "astro",
+    "astro-integration",
+    "withastro",
+    "openapi",
+    "astro-actions"
+  ],
+  "homepage": "https://github.com/betterlib/astro-spec/tree/main/packages/toolbar#readme",
+  "bugs": {
+    "url": "https://github.com/betterlib/astro-spec/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/betterlib/astro-spec.git",
+    "directory": "packages/toolbar"
+  },
+  "license": "MIT",
+  "author": "otoneko.",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@astro-spec/core": "workspace:^"
+  },
+  "peerDependencies": {
+    "astro": "^4.15.0 || ^5.0.0 || ^6.0.0 || ^7.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
