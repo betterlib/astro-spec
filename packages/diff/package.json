@@ -1,7 +1,7 @@
 {
   "name": "@astro-spec/diff",
   "version": "0.0.0",
-  "description": "Detect breaking changes between two astro-spec OpenAPI documents",
+  "description": "Detect breaking changes between two OpenAPI documents, such as those astro-spec writes",
   "keywords": [
     "astro",
     "astro-integration",
@@ -22,10 +22,15 @@
   "author": "otoneko.",
   "type": "module",
   "exports": {
-    ".": "./dist/index.mjs",
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
     "./package.json": "./package.json"
   },
-  "types": "./dist/index.d.mts",
+  "bin": {
+    "astro-spec-diff": "./dist/bin.mjs"
+  },
   "files": [
     "dist"
   ],
@@ -35,9 +40,6 @@
   "scripts": {
     "build": "tsdown",
     "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@astro-spec/openapi": "workspace:^"
   },
   "publishConfig": {
     "access": "public",
