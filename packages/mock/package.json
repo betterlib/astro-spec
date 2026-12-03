@@ -1,7 +1,7 @@
 {
   "name": "@astro-spec/mock",
   "version": "0.0.0",
-  "description": "Generate MSW handlers and fake data from Astro Action schemas",
+  "description": "Mock astro-spec actions and endpoints with MSW, using data generated from the OpenAPI document",
   "keywords": [
     "astro",
     "astro-integration",
@@ -22,10 +22,12 @@
   "author": "otoneko.",
   "type": "module",
   "exports": {
-    ".": "./dist/index.mjs",
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
     "./package.json": "./package.json"
   },
-  "types": "./dist/index.d.mts",
   "files": [
     "dist"
   ],
@@ -37,10 +39,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astro-spec/core": "workspace:^"
+    "devalue": "^6.0.4"
   },
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "peerDependencies": {
+    "msw": "^2.0.0 || ^3.0.0"
+  },
+  "devDependencies": {
+    "msw": "^3.0.8"
   }
 }

@@ -6,5 +6,6 @@ export default defineConfig({
   dts: true,
   clean: true,
   target: 'node22',
-  platform: 'node',
+  platform: 'neutral',
+  outExtensions: () => ({ js: '.mjs', dts: '.d.mts' }),
 })
