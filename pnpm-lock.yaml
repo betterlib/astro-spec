@@ -91,8 +91,12 @@ importers:
       '@astro-spec/core':
         specifier: workspace:^
         version: link:../core
+      devalue:
+        specifier: ^6.0.4
+        version: 6.0.4
+    devDependencies:
       astro:
-        specifier: ^4.15.0 || ^5.0.0 || ^6.0.0 || ^7.0.0
+        specifier: ^7.4.14
         version: 7.4.14(@types/node@22.20.7)(esbuild@0.27.7)(yaml@2.9.1)
 
   packages/ui:
@@ -112,6 +116,9 @@ importers:
       '@astro-spec/openapi':
         specifier: workspace:*
         version: link:../../packages/openapi
+      '@astro-spec/toolbar':
+        specifier: workspace:*
+        version: link:../../packages/toolbar
       '@astro-spec/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -130,6 +137,9 @@ importers:
       '@astro-spec/openapi':
         specifier: workspace:*
         version: link:../../packages/openapi
+      '@astro-spec/toolbar':
+        specifier: workspace:*
+        version: link:../../packages/toolbar
       '@astro-spec/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -148,6 +158,9 @@ importers:
       '@astro-spec/openapi':
         specifier: workspace:*
         version: link:../../packages/openapi
+      '@astro-spec/toolbar':
+        specifier: workspace:*
+        version: link:../../packages/toolbar
       '@astro-spec/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -166,6 +179,9 @@ importers:
       '@astro-spec/openapi':
         specifier: workspace:*
         version: link:../../packages/openapi
+      '@astro-spec/toolbar':
+        specifier: workspace:*
+        version: link:../../packages/toolbar
       '@astro-spec/ui':
         specifier: workspace:*
         version: link:../../packages/ui
