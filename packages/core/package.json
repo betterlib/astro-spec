@@ -1,0 +1,59 @@
+{
+  "name": "@astro-spec/core",
+  "version": "0.0.0",
+  "description": "Collect Astro Actions and convert their Zod schemas to JSON Schema",
+  "keywords": [
+    "astro",
+    "astro-integration",
+    "withastro",
+    "openapi",
+    "astro-actions"
+  ],
+  "homepage": "https://github.com/betterlib/astro-spec/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/betterlib/astro-spec/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/betterlib/astro-spec.git",
+    "directory": "packages/core"
+  },
+  "license": "MIT",
+  "author": "otoneko.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.mts",
+      "default": "./dist/vite.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "astro": "^4.15.0 || ^5.0.0 || ^6.0.0 || ^7.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "zod-to-json-schema": "^3.25.2"
+  },
+  "devDependencies": {
+    "astro": "^7.4.14",
+    "zod": "^4.6.7"
+  }
+}
