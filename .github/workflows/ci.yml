@@ -25,9 +25,10 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - run: pnpm run ci
+      # The packages type-check against each other's built declarations.
+      - run: pnpm run build
       - run: pnpm run typecheck
       - run: pnpm run test
-      - run: pnpm run build
 
   playground:
     runs-on: ubuntu-latest

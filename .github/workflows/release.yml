@@ -26,9 +26,10 @@ jobs:
         with:
           node-version: '24'
       - run: pnpm run ci
+      # The packages type-check against each other's built declarations.
+      - run: pnpm run build
       - run: pnpm run typecheck
       - run: pnpm run test
-      - run: pnpm run build
       - uses: changesets/action@v2
         with:
           version-script: pnpm run version
