@@ -7,4 +7,5 @@ export default defineConfig({
   clean: true,
   target: 'node22',
   platform: 'node',
+  copy: ['src/reference-page.astro'],
 })

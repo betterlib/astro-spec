@@ -96,12 +96,12 @@ importers:
         version: 7.4.14(@types/node@22.20.7)(esbuild@0.27.7)(yaml@2.9.1)
 
   packages/ui:
-    dependencies:
+    devDependencies:
       '@astro-spec/openapi':
         specifier: workspace:^
         version: link:../openapi
       astro:
-        specifier: ^4.15.0 || ^5.0.0 || ^6.0.0 || ^7.0.0
+        specifier: ^7.4.14
         version: 7.4.14(@types/node@22.20.7)(esbuild@0.27.7)(yaml@2.9.1)
 
   playgrounds/astro-4:
@@ -112,6 +112,9 @@ importers:
       '@astro-spec/openapi':
         specifier: workspace:*
         version: link:../../packages/openapi
+      '@astro-spec/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@astrojs/node':
         specifier: ^8.3.4
         version: 8.3.4(astro@4.16.19(@types/node@22.20.7)(lightningcss@1.33.0)(rollup@4.69.3)(typescript@6.0.3))
@@ -127,6 +130,9 @@ importers:
       '@astro-spec/openapi':
         specifier: workspace:*
         version: link:../../packages/openapi
+      '@astro-spec/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@astrojs/node':
         specifier: ^9.5.5
         version: 9.5.5(astro@5.18.2(@types/node@22.20.7)(lightningcss@1.33.0)(rollup@4.69.3)(typescript@6.0.3)(yaml@2.9.1))
@@ -142,6 +148,9 @@ importers:
       '@astro-spec/openapi':
         specifier: workspace:*
         version: link:../../packages/openapi
+      '@astro-spec/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@astrojs/node':
         specifier: ^10.1.4
         version: 10.1.4(astro@6.4.8(@types/node@22.20.7)(lightningcss@1.33.0)(rollup@4.69.3)(yaml@2.9.1))
@@ -157,6 +166,9 @@ importers:
       '@astro-spec/openapi':
         specifier: workspace:*
         version: link:../../packages/openapi
+      '@astro-spec/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@astrojs/node':
         specifier: ^11.1.15
         version: 11.1.15(astro@7.4.14(@types/node@22.20.7)(esbuild@0.27.7)(yaml@2.9.1))

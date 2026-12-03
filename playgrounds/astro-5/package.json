@@ -12,6 +12,7 @@
   "dependencies": {
     "@astro-spec/core": "workspace:*",
     "@astro-spec/openapi": "workspace:*",
+    "@astro-spec/ui": "workspace:*",
     "@astrojs/node": "^9.5.5",
     "astro": "^5.18.2"
   }
