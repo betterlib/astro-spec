@@ -9,6 +9,9 @@ updates:
         versions: [">=7.0.0-0"]
       - dependency-name: "@types/node"
         versions: [">=23.0.0-0"]
+      # Each playground pins one Astro major; a new major gets its own playground.
+      - dependency-name: astro
+        update-types: [version-update:semver-major]
     groups:
       npm:
         patterns: ["*"]

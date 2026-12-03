@@ -1,38 +1,31 @@
-# <package-name>
+# astro-spec
 
-> <package-description>
+> OpenAPI, docs, clients and mocks from the Zod schemas of your Astro Actions
 
-[![npm](https://img.shields.io/npm/v/<package-name>)](https://www.npmjs.com/package/<package-name>)
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/<package-repo>/ci.yml?branch=main)](<package-git>/actions)
-[![GitHub](https://img.shields.io/github/license/<package-repo>)](<package-git>/blob/main/LICENSE)
-[![Node](https://img.shields.io/node/v/<package-name>)](https://www.npmjs.com/package/<package-name>)
+[![CI](https://img.shields.io/github/actions/workflow/status/betterlib/astro-spec/ci.yml?branch=main)](https://github.com/betterlib/astro-spec/actions)
+[![License](https://img.shields.io/github/license/betterlib/astro-spec)](./LICENSE)
 
-## Install
+astro-spec turns the Zod schemas of [Astro Actions](https://docs.astro.build/en/guides/actions/) into an OpenAPI document, so code outside Astro can call your actions safely. It supports Astro 4.15 to 7.x.
 
-```sh
-npm install <package-name>
-```
+Start with [`@astro-spec/openapi`](./packages/openapi#readme).
 
-## Usage
+## Packages
 
-<!-- Replace with a real usage example. -->
-
-```ts
-import { greet } from '<package-name>'
-```
-
-## Requirements
-
-- Node.js >= 22
-
-## Features
-
-<!-- Some description ... -->
+| Package | Description | Status |
+| --- | --- | --- |
+| [`@astro-spec/openapi`](./packages/openapi) | Generate and serve an OpenAPI 3.1 document | In development |
+| [`@astro-spec/core`](./packages/core) | Collect actions and convert Zod schemas; `defineSpecAction` | In development |
+| [`@astro-spec/ui`](./packages/ui) | API reference page with Scalar | Planned |
+| [`@astro-spec/toolbar`](./packages/toolbar) | Try actions from the Astro Dev Toolbar | Planned |
+| [`@astro-spec/client`](./packages/client) | Typed fetch client generated from the document | Planned |
+| [`@astro-spec/endpoints`](./packages/endpoints) | Describe API routes with Zod | Planned |
+| [`@astro-spec/mock`](./packages/mock) | MSW handlers and fake data | Planned |
+| [`@astro-spec/diff`](./packages/diff) | Detect breaking changes between documents | Planned |
 
 ## Contributing
 
-Contributions are welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
+See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
-Distributed under the [<package-license> License](./LICENSE).
+[MIT](./LICENSE)

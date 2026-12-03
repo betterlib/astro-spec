@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+  - playgrounds/*
+
+allowBuilds:
+  esbuild: false
+  sharp: false
