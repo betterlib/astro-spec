@@ -2,6 +2,11 @@
 
 > Try Astro Actions from the Astro Dev Toolbar
 
+[![npm](https://img.shields.io/npm/v/@astro-spec/toolbar)](https://www.npmjs.com/package/@astro-spec/toolbar)
+[![CI](https://img.shields.io/github/actions/workflow/status/betterlib/astro-spec/ci.yml?branch=main)](https://github.com/betterlib/astro-spec/actions)
+[![License](https://img.shields.io/github/license/betterlib/astro-spec)](https://github.com/betterlib/astro-spec/blob/main/LICENSE)
+[![Node](https://img.shields.io/node/v/@astro-spec/toolbar)](https://www.npmjs.com/package/@astro-spec/toolbar)
+
 Adds an Actions app to the [Astro Dev Toolbar](https://docs.astro.build/en/guides/dev-toolbar/). It lists the actions in `src/actions`, builds a form from each action's input schema, calls the action and shows the response. Successful results are decoded from devalue, so dates, maps and sets show up as such.
 
 It only runs in `astro dev` and adds nothing to the built site.

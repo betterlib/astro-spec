@@ -2,6 +2,11 @@
 
 > Generate and serve an OpenAPI 3.1 document for Astro Actions and API routes
 
+[![npm](https://img.shields.io/npm/v/@astro-spec/openapi)](https://www.npmjs.com/package/@astro-spec/openapi)
+[![CI](https://img.shields.io/github/actions/workflow/status/betterlib/astro-spec/ci.yml?branch=main)](https://github.com/betterlib/astro-spec/actions)
+[![License](https://img.shields.io/github/license/betterlib/astro-spec)](https://github.com/betterlib/astro-spec/blob/main/LICENSE)
+[![Node](https://img.shields.io/node/v/@astro-spec/openapi)](https://www.npmjs.com/package/@astro-spec/openapi)
+
 Describe your [Astro Actions](https://docs.astro.build/en/guides/actions/) with OpenAPI, so mobile apps, other frontends and external services can call them. The Zod schemas you already wrote are the source of truth.
 
 Supports Astro 4.15 to 7.x and Node.js 22.12 or newer.

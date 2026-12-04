@@ -2,6 +2,11 @@
 
 > Mock astro-spec actions and endpoints with MSW, using data generated from the OpenAPI document
 
+[![npm](https://img.shields.io/npm/v/@astro-spec/mock)](https://www.npmjs.com/package/@astro-spec/mock)
+[![CI](https://img.shields.io/github/actions/workflow/status/betterlib/astro-spec/ci.yml?branch=main)](https://github.com/betterlib/astro-spec/actions)
+[![License](https://img.shields.io/github/license/betterlib/astro-spec)](https://github.com/betterlib/astro-spec/blob/main/LICENSE)
+[![Node](https://img.shields.io/node/v/@astro-spec/mock)](https://www.npmjs.com/package/@astro-spec/mock)
+
 Creates [MSW](https://mswjs.io) handlers for every action and endpoint in the document that [`@astro-spec/openapi`](../openapi#readme) writes. Use them to build a frontend before the backend is ready, or to test code that calls your actions without running Astro.
 
 Each handler answers with data generated from the operation's success schema. The data is the same on every run, so it works in snapshots. Responses are encoded the way Astro encodes them: devalue for actions, so a `date-time` arrives as a `Date`, and JSON for endpoints.

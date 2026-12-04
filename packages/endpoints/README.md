@@ -2,6 +2,11 @@
 
 > Describe Astro API routes with Zod and add them to the OpenAPI document
 
+[![npm](https://img.shields.io/npm/v/@astro-spec/endpoints)](https://www.npmjs.com/package/@astro-spec/endpoints)
+[![CI](https://img.shields.io/github/actions/workflow/status/betterlib/astro-spec/ci.yml?branch=main)](https://github.com/betterlib/astro-spec/actions)
+[![License](https://img.shields.io/github/license/betterlib/astro-spec)](https://github.com/betterlib/astro-spec/blob/main/LICENSE)
+[![Node](https://img.shields.io/node/v/@astro-spec/endpoints)](https://www.npmjs.com/package/@astro-spec/endpoints)
+
 `defineEndpoint` checks the params, query string and body of an API route with Zod schemas before your handler runs, and adds the route to the document that [`@astro-spec/openapi`](../openapi#readme) serves, next to your actions.
 
 ## Install

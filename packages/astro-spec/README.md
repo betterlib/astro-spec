@@ -2,6 +2,11 @@
 
 > Command line tools for astro-spec
 
+[![npm](https://img.shields.io/npm/v/astro-spec)](https://www.npmjs.com/package/astro-spec)
+[![CI](https://img.shields.io/github/actions/workflow/status/betterlib/astro-spec/ci.yml?branch=main)](https://github.com/betterlib/astro-spec/actions)
+[![License](https://img.shields.io/github/license/betterlib/astro-spec)](https://github.com/betterlib/astro-spec/blob/main/LICENSE)
+[![Node](https://img.shields.io/node/v/astro-spec)](https://www.npmjs.com/package/astro-spec)
+
 One command for the tools of [astro-spec](https://github.com/betterlib/astro-spec), which turns the Zod schemas of your Astro Actions into an OpenAPI document.
 
 ```sh

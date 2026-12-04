@@ -2,6 +2,11 @@
 
 > Generate a typed client for Astro Actions from an astro-spec OpenAPI document
 
+[![npm](https://img.shields.io/npm/v/@astro-spec/client)](https://www.npmjs.com/package/@astro-spec/client)
+[![CI](https://img.shields.io/github/actions/workflow/status/betterlib/astro-spec/ci.yml?branch=main)](https://github.com/betterlib/astro-spec/actions)
+[![License](https://img.shields.io/github/license/betterlib/astro-spec)](https://github.com/betterlib/astro-spec/blob/main/LICENSE)
+[![Node](https://img.shields.io/node/v/@astro-spec/client)](https://www.npmjs.com/package/@astro-spec/client)
+
 Writes a TypeScript file with one function per action, typed from the OpenAPI document that [`@astro-spec/openapi`](../openapi#readme) serves. Use it to call your actions from another app, a script or a test, where `astro:actions` is not available.
 
 The types come from [openapi-typescript](https://openapi-ts.dev). Results are decoded with [devalue](https://github.com/sveltejs/devalue) as Astro encodes them, so a date in a result is a `Date`.

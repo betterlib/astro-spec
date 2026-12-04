@@ -2,6 +2,11 @@
 
 > Serve an API reference page for Astro Actions with Scalar
 
+[![npm](https://img.shields.io/npm/v/@astro-spec/ui)](https://www.npmjs.com/package/@astro-spec/ui)
+[![CI](https://img.shields.io/github/actions/workflow/status/betterlib/astro-spec/ci.yml?branch=main)](https://github.com/betterlib/astro-spec/actions)
+[![License](https://img.shields.io/github/license/betterlib/astro-spec)](https://github.com/betterlib/astro-spec/blob/main/LICENSE)
+[![Node](https://img.shields.io/node/v/@astro-spec/ui)](https://www.npmjs.com/package/@astro-spec/ui)
+
 Adds a [Scalar](https://scalar.com) API Reference page for the OpenAPI document that [`@astro-spec/openapi`](../openapi#readme) serves. You can read the actions and try them from the browser.
 
 ## Install
