@@ -5,12 +5,17 @@ updates:
     schedule:
       interval: weekly
     ignore:
+      # The workspace uses TypeScript 6, while @astro-spec/client stays on 5 for the
+      # typescript ^5.x peer range of openapi-typescript.
       - dependency-name: typescript
-        versions: [">=7.0.0-0"]
+        update-types: [version-update:semver-major]
       - dependency-name: "@types/node"
         versions: [">=23.0.0-0"]
-      # Each playground pins one Astro major; a new major gets its own playground.
+      # Each playground pins one Astro major and the adapter major that supports it;
+      # a new major gets its own playground.
       - dependency-name: astro
+        update-types: [version-update:semver-major]
+      - dependency-name: "@astrojs/node"
         update-types: [version-update:semver-major]
     groups:
       npm:
