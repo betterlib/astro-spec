@@ -106,6 +106,32 @@ const errorResponses = (errors: ActionSpec['errors']) => {
   )
 }
 
+type ErrorResponse = {
+  description: string
+  content?: { 'application/json': { schema: object } }
+}
+
+// A declared 400 joins the input error rather than replacing it: both can be answered.
+const withInputError = (
+  responses: Record<string, ErrorResponse>,
+  inputError: { description: string; schema: object } | undefined,
+) => {
+  if (!inputError) return responses
+  const declared = responses['400']
+  const schema = declared
+    ? { anyOf: [inputError.schema, declared.content?.['application/json'].schema ?? {}] }
+    : inputError.schema
+  return {
+    ...responses,
+    '400': {
+      description: declared
+        ? `${inputError.description} Or: ${declared.description}`
+        : inputError.description,
+      content: { 'application/json': { schema } },
+    },
+  }
+}
+
 const operation = (spec: ActionSpec) => ({
   operationId: spec.name,
   summary: spec.summary,
@@ -118,13 +144,13 @@ const operation = (spec: ActionSpec) => ({
       description: 'The value the action returned, serialized with devalue.',
       content: { 'application/json+devalue': { schema: spec.output ?? {} } },
     },
-    ...(spec.input && {
-      '400': {
+    ...withInputError(
+      errorResponses(spec.errors),
+      spec.input && {
         description: 'The input did not match the schema.',
-        content: { 'application/json': { schema: ACTION_INPUT_ERROR_REF } },
+        schema: ACTION_INPUT_ERROR_REF,
       },
-    }),
-    ...errorResponses(spec.errors),
+    ),
     default: {
       description: 'An error the action did not declare.',
       content: { 'application/json': { schema: ACTION_ERROR_REF } },
@@ -173,14 +199,16 @@ const endpointOperation = (spec: EndpointSpec) => ({
       description: 'The value the handler returned.',
       ...(spec.output && { content: { 'application/json': { schema: spec.output } } }),
     },
-    ...((spec.params || spec.query || spec.input) && {
-      '400': {
-        description: 'The params, query or body did not match the schema.',
-        content: { 'application/json': { schema: ENDPOINT_INPUT_ERROR_REF } },
-      },
-    }),
-    ...Object.fromEntries(
-      spec.errors.map(({ status, description }) => [String(status), { description }]),
+    ...withInputError(
+      Object.fromEntries(
+        spec.errors.map(({ status, description }) => [String(status), { description }]),
+      ),
+      spec.params || spec.query || spec.input
+        ? {
+            description: 'The params, query or body did not match the schema.',
+            schema: ENDPOINT_INPUT_ERROR_REF,
+          }
+        : undefined,
     ),
   },
 })

@@ -67,8 +67,10 @@ describe('createOpenApiDocument', () => {
       required: true,
       content: { 'application/json': { schema: idSchema } },
     })
-    expect(post.responses['400']?.content['application/json'].schema).toEqual({
-      $ref: '#/components/schemas/ActionInputError',
+    expect((post.responses as Record<string, unknown>)['400']).toMatchObject({
+      content: {
+        'application/json': { schema: { $ref: '#/components/schemas/ActionInputError' } },
+      },
     })
   })
 
@@ -150,6 +152,34 @@ describe('createOpenApiDocument', () => {
             allOf: [
               { $ref: '#/components/schemas/ActionError' },
               { properties: { code: { enum: ['CONTENT_TOO_LARGE', 'PAYLOAD_TOO_LARGE'] } } },
+            ],
+          },
+        },
+      },
+    })
+  })
+
+  it('keeps the input error in a 400 response that also has declared codes', () => {
+    const document = createOpenApiDocument(
+      [spec({ name: 'create', input: idSchema, errors: [{ code: 'BAD_REQUEST', status: 400 }] })],
+      options,
+    )
+
+    expect(
+      (actionOperation(document, '/_actions/create').responses as Record<string, unknown>)['400'],
+    ).toEqual({
+      description: 'The input did not match the schema. Or: BAD_REQUEST',
+      content: {
+        'application/json': {
+          schema: {
+            anyOf: [
+              { $ref: '#/components/schemas/ActionInputError' },
+              {
+                allOf: [
+                  { $ref: '#/components/schemas/ActionError' },
+                  { properties: { code: { enum: ['BAD_REQUEST'] } } },
+                ],
+              },
             ],
           },
         },
@@ -283,6 +313,31 @@ describe('createOpenApiDocument with endpoints', () => {
     })
     expect(operationAt(document, '/api/avatar', 'put')).toMatchObject({
       requestBody: { content: { 'multipart/form-data': { schema: input } } },
+    })
+  })
+
+  it('keeps the input error in a declared 400 response', () => {
+    const document = createOpenApiDocument([], options, [
+      endpoint({
+        method: 'GET',
+        path: '/api/search',
+        query: { type: 'object', properties: { q: { type: 'string' } } },
+        errors: [{ status: 400, description: 'The query is too broad.' }],
+      }),
+    ])
+
+    expect(operationAt(document, '/api/search', 'get')).toMatchObject({
+      responses: {
+        '400': {
+          description:
+            'The params, query or body did not match the schema. Or: The query is too broad.',
+          content: {
+            'application/json': {
+              schema: { anyOf: [{ $ref: '#/components/schemas/EndpointInputError' }, {}] },
+            },
+          },
+        },
+      },
     })
   })
 
