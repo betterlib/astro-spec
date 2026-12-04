@@ -16,5 +16,5 @@ if [[ $RETRY == true ]]; then
   done
 else
   # The playgrounds are workspace packages too, but they are never published.
-  pnpm --include-workspace-root --filter './packages/*' exec npm pkg set "version=$expected"
+  pnpm --filter . --filter './packages/*' exec npm pkg set "version=$expected"
 fi
