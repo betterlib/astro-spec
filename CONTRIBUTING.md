@@ -12,7 +12,7 @@ pnpm install
 
 ## Layout
 
-- `packages/*`: the published `@astro-spec/*` packages. Only `core` touches Astro internals; the others build on its `ActionSpec` list or on the generated OpenAPI document.
+- `packages/*`: the `@astro-spec/*` packages and the `astro-spec` command. Only `core` touches Astro internals; the others build on its `ActionSpec` list or on the generated OpenAPI document. `core` is private: openapi, toolbar and endpoints bundle it, and openapi re-exports `defineSpecAction` from `@astro-spec/openapi/actions`.
 - `playgrounds/astro-4` to `astro-7`: one private Astro project per supported major, all using the actions in `playgrounds/shared`. Building one writes its `openapi.json`, which is committed as a snapshot.
 
 ## Scripts
@@ -22,6 +22,7 @@ pnpm install
 | `pnpm run build` | Build every package with tsdown |
 | `pnpm run test` | Run every package's tests with Vitest (`pnpm run test:watch` to keep them running) |
 | `pnpm run typecheck` | Type-check every package with `tsc --noEmit` |
+| `pnpm run test:scripts` | Test the release scripts with `node --test` |
 | `pnpm run check` | Lint, format and organize imports, writing the fixes (Biome) |
 | `pnpm run ci` | The same checks without writing (use `pnpm run ci`, not `pnpm ci`) |
 | `pnpm --filter ./playgrounds/astro-7 run build` | Build a playground and update its `openapi.json` |
@@ -29,7 +30,7 @@ pnpm install
 Before opening a pull request, make sure the full set passes:
 
 ```sh
-pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build
+pnpm run ci && pnpm run build && pnpm run typecheck && pnpm run test && pnpm run test:scripts
 ```
 
 If your change affects the generated document, build all four playgrounds and commit their `openapi.json`. CI fails when a playground's document differs from the committed one.
@@ -45,17 +46,15 @@ If your change affects the generated document, build all four playgrounds and co
 
 ## Pull requests
 
-Keep each change focused and add tests for any new behaviour. If the change affects a published package, add a changeset with `pnpm changeset` and describe the change for the changelog.
+Keep each change focused and add tests for any new behaviour. The pull request title ends up in the release notes, so describe the change for users there.
 
 ## Releasing (maintainers)
 
-Versions come from the pending [Changesets](https://github.com/changesets/changesets), and releases run only by hand. Run the `release` workflow from the Actions tab on the branch to release, usually `main`. It applies the changesets, runs the checks, then commits the new versions and changelogs to that branch with a tag per package, such as `@astro-spec/openapi@1.2.0`. Finally it publishes the changed packages to npm through trusted publishing and creates a GitHub Release for each tag. Set the optional `dist_tag` input to publish under another npm dist-tag.
+All packages are always released together with the same version. Run the `release` workflow from the Actions tab, usually on `main`. Pass a bump (`patch`, `minor`, `major`, `prerelease`) or an explicit version such as `1.2.0` or `v1.2.0-rc.0`. A `minor` bump with `preid=rc` starts the next minor prerelease at `rc.0`. An abbreviated version such as `1.2.0-rc` picks the next number in that series.
 
-If a run fails after the push, run the workflow again: it skips the versions that are already on npm and the releases that already exist.
+The workflow sets the selected version in every package.json, checks and builds, pushes the version commit and tag together to the branch it runs on, publishes every package to npm through trusted publishing, then creates the GitHub Release with notes generated from the merged pull requests. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`. Trusted publishing needs the package to exist on npm, so publish a new package once by hand first.
 
-Trusted publishing needs each package to exist on npm first. Publish a new package once by hand, then configure its trusted publisher on npmjs.com under **Settings → Trusted publishing → GitHub Actions**, with the workflow file `release.yml`.
-
-For prereleases, run `pnpm changeset pre enter beta`, commit, and release as usual; `pnpm changeset pre exit` ends the series.
+To resume after the tag was pushed, dispatch the workflow with the latest tag as an explicit version, including the prerelease number if there is one. The workflow uses the tagged commit, skips any package version already on npm, and leaves an existing GitHub Release in place. By default, npm uses `latest` for stable releases and the prerelease identifier for prereleases. Pass `dist_tag` to override the npm dist-tag when needed.
 
 ## License
 

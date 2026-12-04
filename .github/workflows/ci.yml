@@ -29,6 +29,7 @@ jobs:
       - run: pnpm run build
       - run: pnpm run typecheck
       - run: pnpm run test
+      - run: pnpm run test:scripts
 
   playground:
     runs-on: ubuntu-latest

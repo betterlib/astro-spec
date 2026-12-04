@@ -3,6 +3,14 @@ name: release
 on:
   workflow_dispatch:
     inputs:
+      version:
+        description: Bump (patch, minor, major, prerelease) or explicit version
+        type: string
+        required: true
+        default: patch
+      preid:
+        description: Optional prerelease identifier (lowercase letters)
+        type: string
       dist_tag:
         description: Optional npm dist-tag override
         type: string
@@ -27,20 +35,36 @@ jobs:
       - uses: ./.github/actions/install
         with:
           node-version: '24'
-      # @changesets/changelog-github looks up the pull request and author of each changeset.
-      - env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: pnpm run version
+      - id: version
+        env:
+          VERSION: ${{ inputs.version }}
+          PREID: ${{ inputs.preid }}
+          DIST_TAG: ${{ inputs.dist_tag }}
+        run: pnpm run release:version
+      - id: prepare
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          RETRY: ${{ steps.version.outputs.retry }}
+        run: bash scripts/release/prepare.sh
+      - if: steps.prepare.outputs.changed_ref == 'true'
+        uses: ./.github/actions/install
+        with:
+          node-version: '24'
       - run: pnpm run ci
       # The packages type-check against each other's built declarations.
       - run: pnpm run build
       - run: pnpm run typecheck
       - run: pnpm run test
-      - run: bash scripts/release/push.sh
+      - if: steps.version.outputs.retry == 'false'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: bash scripts/release/push.sh
       - env:
           NPM_CONFIG_REGISTRY: https://registry.npmjs.org
-          DIST_TAG: ${{ inputs.dist_tag }}
+          DIST_TAG: ${{ steps.version.outputs.dist_tag }}
         run: bash scripts/release/publish.sh
       - env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
         run: bash scripts/release/create-release.sh
