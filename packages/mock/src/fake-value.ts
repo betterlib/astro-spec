@@ -85,8 +85,16 @@ const fakeString = (schema: Schema, key: string, context: Context) => {
 }
 
 const fakeNumber = (schema: Schema, integer: boolean, context: Context) => {
-  const low = schema.minimum ?? (schema.exclusiveMinimum ?? 0) + (integer ? 1 : 0.01)
-  const high = schema.maximum ?? (schema.exclusiveMaximum ?? low + 100) - (integer ? 1 : 0.01)
+  const step = integer ? 1 : 0.01
+  const lowBound =
+    schema.minimum ??
+    (schema.exclusiveMinimum === undefined ? undefined : schema.exclusiveMinimum + step)
+  const highBound =
+    schema.maximum ??
+    (schema.exclusiveMaximum === undefined ? undefined : schema.exclusiveMaximum - step)
+  // Without a lower bound, values start just above zero, unless the upper bound is below that.
+  const low = lowBound ?? (highBound === undefined || highBound >= step ? step : highBound - 100)
+  const high = highBound ?? low + 100 - step
   if (integer) return integerBetween(Math.ceil(low), Math.floor(high), context.random)
   return Math.round((low + context.random() * (high - low)) * 100) / 100
 }

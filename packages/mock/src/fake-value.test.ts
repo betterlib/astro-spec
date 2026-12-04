@@ -39,6 +39,17 @@ describe('fakeValue', () => {
     expect((value.score as number) > 0 && (value.score as number) < 1).toBe(true)
   })
 
+  it.each([
+    { schema: { type: 'integer', exclusiveMaximum: 0 }, inRange: (n: number) => n < 0 },
+    { schema: { type: 'number', exclusiveMaximum: 0 }, inRange: (n: number) => n < 0 },
+    { schema: { type: 'integer', maximum: -5 }, inRange: (n: number) => n <= -5 },
+    { schema: { type: 'number', maximum: 0.005 }, inRange: (n: number) => n <= 0.005 },
+  ])('stays below an upper bound under zero, such as $schema', ({ schema, inRange }) => {
+    for (const seed of ['a', 'b', 'c', 'd']) {
+      expect(inRange(fakeValue(schema, { seed }) as number)).toBe(true)
+    }
+  })
+
   it('uses const, enum and default values', () => {
     expect(fakeValue({ const: 'fixed' })).toBe('fixed')
     expect(['a', 'b']).toContain(fakeValue({ enum: ['a', 'b'] }))
