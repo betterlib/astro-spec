@@ -75,28 +75,33 @@ const fieldControl = (field: Field, id: string): HTMLElement => {
   }
 }
 
-const fieldRow = (field: Field, id: string) => {
+const fieldRow = (field: Field, control: HTMLElement) => {
   const text = `${field.name || 'Input'} ${field.kind === 'json' ? '(JSON)' : ''}`.trim()
-  const control = fieldControl(field, id)
   return field.kind === 'boolean'
     ? element('label', { className: 'checkbox' }, [control, text])
     : element('label', {}, [text, control])
 }
 
-const readValues = (form: HTMLFormElement, fields: Field[]): FieldValues =>
+// The controls are kept instead of looked up by name: `form.elements.namedItem('')` is always
+// null, and the field for a whole non-object input is named ''.
+const readValues = (controls: { field: Field; control: HTMLElement }[]): FieldValues =>
   Object.fromEntries(
-    fields.map((field) => {
-      const control = form.elements.namedItem(field.name) as HTMLInputElement
-      return [field.name, field.kind === 'boolean' ? control.checked : control.value]
+    controls.map(({ field, control }) => {
+      const input = control as HTMLInputElement
+      return [field.name, field.kind === 'boolean' ? input.checked : input.value]
     }),
   )
 
 const renderAction = (spec: ActionSpec, container: HTMLElement, status: HTMLElement) => {
   const fields = fieldsFromSchema(spec.input)
+  const controls = fields.map((field, index) => ({
+    field,
+    control: fieldControl(field, `astro-spec-field-${index}`),
+  }))
   const form = element<HTMLFormElement>(
     'form',
     { noValidate: true },
-    fields.map((field, index) => fieldRow(field, `astro-spec-field-${index}`)),
+    controls.map(({ field, control }) => fieldRow(field, control)),
   )
   const submit = element<HTMLButtonElement>('button', { type: 'submit' }, ['Run action'])
   form.append(submit)
@@ -106,7 +111,7 @@ const renderAction = (spec: ActionSpec, container: HTMLElement, status: HTMLElem
     for (const control of form.querySelectorAll('[aria-invalid]')) {
       control.removeAttribute('aria-invalid')
     }
-    const values = readValues(form, fields)
+    const values = readValues(controls)
     const body = (() => {
       try {
         return spec.accept === 'form'
