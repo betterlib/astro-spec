@@ -78,6 +78,23 @@ describe('defineEndpoint', () => {
     expect(handler.mock.calls[0]?.[0]).toMatchObject({ input: { name: 'Ada', tags: ['a', 'b'] } })
   })
 
+  it('answers 400 when accept is form and the body is not form data', async () => {
+    const handler = vi.fn(() => ({}))
+    const route = defineEndpoint({ accept: 'form', input: z.object({}), handler })
+
+    const response = await call(route, {
+      init: {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'Ada' }),
+      },
+    })
+
+    expect(handler).not.toHaveBeenCalled()
+    expect(response.status).toBe(400)
+    expect(await response.json()).toMatchObject({ type: 'EndpointInputError', in: 'body' })
+  })
+
   it('answers 204 when the handler returns nothing and sends a returned Response as it is', async () => {
     const empty = defineEndpoint({ handler: () => undefined })
     const notFound = defineEndpoint({ handler: () => new Response('gone', { status: 410 }) })

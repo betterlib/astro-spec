@@ -100,7 +100,13 @@ const validate = async (
 }
 
 const readBody = async (request: Request, accept: 'json' | 'form') => {
-  if (accept === 'form') return entriesToObject(await request.formData())
+  if (accept === 'form') {
+    // formData() rejects a body of any other content type with a TypeError.
+    const formData = await request.formData().catch(() => {
+      throw new InputError('body', [{ path: [], message: 'The body is not form data.' }])
+    })
+    return entriesToObject(formData)
+  }
   const text = await request.text()
   if (text === '') return undefined
   try {
