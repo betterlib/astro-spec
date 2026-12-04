@@ -1,6 +1,6 @@
 {
   "name": "@astro-spec/diff",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Detect breaking changes between two OpenAPI documents, such as those astro-spec writes",
   "keywords": [
     "astro",

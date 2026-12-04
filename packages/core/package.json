@@ -1,6 +1,6 @@
 {
   "name": "@astro-spec/core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Collect Astro Actions and API routes and convert their Zod schemas to JSON Schema, bundled into the published astro-spec packages",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@astro-spec/client",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generate a typed client for Astro Actions from an astro-spec OpenAPI document",
   "keywords": [
     "astro",

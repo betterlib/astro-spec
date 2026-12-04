@@ -1,6 +1,6 @@
 {
   "name": "@astro-spec/mock",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Mock astro-spec actions and endpoints with MSW, using data generated from the OpenAPI document",
   "keywords": [
     "astro",
