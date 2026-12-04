@@ -1,6 +1,6 @@
 {
   "name": "@astro-spec/ui",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Serve an API reference page for Astro Actions with Scalar",
   "keywords": [
     "astro",
