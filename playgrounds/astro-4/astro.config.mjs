@@ -19,6 +19,6 @@ export default defineConfig({
   ],
   vite: {
     // The shared actions live outside this project; resolve their imports from here.
-    resolve: { dedupe: ['astro', '@astro-spec/core', '@astro-spec/endpoints'] },
+    resolve: { dedupe: ['astro', '@astro-spec/endpoints', '@astro-spec/openapi'] },
   },
 })

@@ -1,57 +1,25 @@
 {
   "name": "@astro-spec/core",
   "version": "0.0.0",
-  "description": "Collect Astro Actions and convert their Zod schemas to JSON Schema",
-  "keywords": [
-    "astro",
-    "openapi",
-    "astro-actions",
-    "zod",
-    "json-schema"
-  ],
-  "homepage": "https://github.com/betterlib/astro-spec/tree/main/packages/core#readme",
-  "bugs": {
-    "url": "https://github.com/betterlib/astro-spec/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/betterlib/astro-spec.git",
-    "directory": "packages/core"
-  },
+  "private": true,
+  "description": "Collect Astro Actions and API routes and convert their Zod schemas to JSON Schema, bundled into the published astro-spec packages",
   "license": "MIT",
   "author": "otoneko.",
   "type": "module",
+  "sideEffects": false,
   "exports": {
-    ".": {
-      "types": "./dist/index.d.mts",
-      "default": "./dist/index.mjs"
-    },
-    "./vite": {
-      "types": "./dist/vite.d.mts",
-      "default": "./dist/vite.mjs"
-    },
-    "./endpoints": {
-      "types": "./dist/endpoints.d.mts",
-      "default": "./dist/endpoints.mjs"
-    },
-    "./package.json": "./package.json"
+    ".": "./src/index.ts",
+    "./vite": "./src/vite.ts",
+    "./endpoints": "./src/endpoints.ts"
   },
-  "files": [
-    "dist"
-  ],
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
-    "build": "tsdown",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
     "astro": "^4.15.0 || ^5.0.0 || ^6.0.0 || ^7.0.0"
-  },
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
   },
   "dependencies": {
     "zod-to-json-schema": "^3.25.2"

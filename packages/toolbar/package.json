@@ -41,8 +41,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astro-spec/core": "workspace:^",
-    "devalue": "^6.0.4"
+    "devalue": "^6.0.4",
+    "zod-to-json-schema": "^3.25.2"
   },
   "peerDependencies": {
     "astro": "^4.15.0 || ^5.0.0 || ^6.0.0 || ^7.0.0"
@@ -52,6 +52,7 @@
     "provenance": true
   },
   "devDependencies": {
+    "@astro-spec/core": "workspace:*",
     "astro": "^7.4.14"
   }
 }

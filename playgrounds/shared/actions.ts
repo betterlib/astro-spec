@@ -1,5 +1,5 @@
 import { ActionError, defineAction } from 'astro:actions'
-import { defineSpecAction } from '@astro-spec/core'
+import { defineSpecAction } from '@astro-spec/openapi/actions'
 import { z } from 'astro/zod'
 
 const users = new Map([['1', { id: '1', name: 'Ada', createdAt: new Date(0) }]])

@@ -7,7 +7,7 @@ Adds a [Scalar](https://scalar.com) API Reference page for the OpenAPI document 
 ## Install
 
 ```sh
-npm install @astro-spec/ui @astro-spec/openapi @astro-spec/core
+npm install @astro-spec/ui @astro-spec/openapi
 ```
 
 ## Usage

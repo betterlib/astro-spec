@@ -10,7 +10,7 @@ import { type ActionSpecDetails, attachActionMetadata } from './action-metadata'
  *
  * @example
  * ```ts
- * import { defineSpecAction } from '@astro-spec/core'
+ * import { defineSpecAction } from '@astro-spec/openapi/actions'
  * import { z } from 'astro/zod'
  *
  * export const server = {

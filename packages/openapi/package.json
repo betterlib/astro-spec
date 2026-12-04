@@ -26,6 +26,10 @@
       "types": "./dist/index.d.mts",
       "default": "./dist/index.mjs"
     },
+    "./actions": {
+      "types": "./dist/actions.d.mts",
+      "default": "./dist/actions.mjs"
+    },
     "./route": "./dist/route.mjs",
     "./artifact-route": "./dist/artifact-route.mjs",
     "./package.json": "./package.json"
@@ -41,7 +45,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astro-spec/core": "workspace:^"
+    "zod-to-json-schema": "^3.25.2"
   },
   "peerDependencies": {
     "astro": "^4.15.0 || ^5.0.0 || ^6.0.0 || ^7.0.0"
@@ -51,6 +55,7 @@
     "provenance": true
   },
   "devDependencies": {
+    "@astro-spec/core": "workspace:*",
     "astro": "^7.4.14",
     "zod": "^4.6.7"
   }

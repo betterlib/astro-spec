@@ -10,7 +10,6 @@
     "test:snapshot": "git diff --exit-code -- openapi.json"
   },
   "dependencies": {
-    "@astro-spec/core": "workspace:*",
     "@astro-spec/endpoints": "workspace:*",
     "@astro-spec/openapi": "workspace:*",
     "@astro-spec/toolbar": "workspace:*",

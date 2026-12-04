@@ -132,7 +132,8 @@ describe('createOpenApiDocument', () => {
             { code: 'NOT_FOUND', status: 404 },
             { code: 'GONE', status: 410 },
             { code: 'CONTENT_TOO_LARGE', status: 413 },
-            { code: 'PAYLOAD_TOO_LARGE', status: 413 },
+            // Astro 4's name for 413. The types come from Astro 7, which no longer has it.
+            { code: 'PAYLOAD_TOO_LARGE' as ActionSpec['errors'][number]['code'], status: 413 },
           ],
         }),
       ],

@@ -50,8 +50,8 @@
     "astro-spec-client": "./dist/bin.mjs"
   },
   "devDependencies": {
-    "@astro-spec/core": "workspace:^",
-    "@astro-spec/openapi": "workspace:^",
+    "@astro-spec/core": "workspace:*",
+    "@astro-spec/openapi": "workspace:*",
     "devalue": "^6.0.4"
   }
 }

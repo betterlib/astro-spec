@@ -7,7 +7,7 @@
 ## Install
 
 ```sh
-npm install @astro-spec/endpoints @astro-spec/openapi @astro-spec/core
+npm install @astro-spec/endpoints @astro-spec/openapi
 ```
 
 ## Usage

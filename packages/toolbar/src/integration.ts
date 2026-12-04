@@ -39,7 +39,9 @@ const astroSpecToolbar = (): AstroIntegration => ({
           ],
           // The route and the app import virtual modules, which only resolve when Vite
           // bundles them; the dependency optimizer would try to bundle the app on its own.
-          ssr: { noExternal: ['@astro-spec/core', '@astro-spec/toolbar'] },
+          // Actions import `defineSpecAction` from @astro-spec/openapi, which imports
+          // `astro:actions`, even when only the toolbar is installed as an integration.
+          ssr: { noExternal: ['@astro-spec/openapi', '@astro-spec/toolbar'] },
           optimizeDeps: { exclude: ['@astro-spec/toolbar'] },
         },
       })

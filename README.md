@@ -26,8 +26,7 @@ Run `astro dev`, then open `/openapi.json` for the document and `/docs` for the 
 
 | Package | Description |
 | --- | --- |
-| [`@astro-spec/openapi`](./packages/openapi) | Generate and serve an OpenAPI 3.1 document for your actions and API routes. |
-| [`@astro-spec/core`](./packages/core) | `defineSpecAction` to document results and errors; the shared base of the other packages. |
+| [`@astro-spec/openapi`](./packages/openapi) | Generate and serve an OpenAPI 3.1 document for your actions and API routes, with `defineSpecAction` to document results and errors. |
 | [`@astro-spec/ui`](./packages/ui) | An API reference page with Scalar. |
 | [`@astro-spec/toolbar`](./packages/toolbar) | Try actions from the Astro Dev Toolbar. |
 | [`@astro-spec/endpoints`](./packages/endpoints) | `defineEndpoint` to check API routes with Zod and add them to the document. |
@@ -35,6 +34,8 @@ Run `astro dev`, then open `/openapi.json` for the document and `/docs` for the 
 | [`@astro-spec/mock`](./packages/mock) | MSW handlers that answer with data generated from the document. |
 | [`@astro-spec/diff`](./packages/diff) | Fail CI when a change breaks clients of the document. |
 | [`astro-spec`](./packages/astro-spec) | The `astro-spec client` and `astro-spec diff` commands in one package. |
+
+All packages share one version. Install the same version of each.
 
 ## Contributing
 

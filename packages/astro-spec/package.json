@@ -34,8 +34,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astro-spec/client": "workspace:^",
-    "@astro-spec/diff": "workspace:^"
+    "@astro-spec/client": "workspace:*",
+    "@astro-spec/diff": "workspace:*"
   },
   "publishConfig": {
     "access": "public",

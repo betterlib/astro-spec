@@ -40,7 +40,7 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@astro-spec/openapi": "workspace:^",
+    "@astro-spec/openapi": "workspace:*",
     "astro": "^4.15.0 || ^5.0.0 || ^6.0.0 || ^7.0.0"
   },
   "publishConfig": {
@@ -48,7 +48,7 @@
     "provenance": true
   },
   "devDependencies": {
-    "@astro-spec/openapi": "workspace:^",
+    "@astro-spec/openapi": "workspace:*",
     "astro": "^7.4.14"
   }
 }

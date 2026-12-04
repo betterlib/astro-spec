@@ -13,7 +13,7 @@ importers:
         version: 2.6.9
       '@changesets/changelog-github':
         specifier: ^2.0.0
-        version: 2.0.0
+        version: 2.0.1
       '@changesets/cli':
         specifier: ^3.1.0
         version: 3.1.0
@@ -36,10 +36,10 @@ importers:
   packages/astro-spec:
     dependencies:
       '@astro-spec/client':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../client
       '@astro-spec/diff':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../diff
 
   packages/client:
@@ -52,10 +52,10 @@ importers:
         version: 5.9.3
     devDependencies:
       '@astro-spec/core':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../core
       '@astro-spec/openapi':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../openapi
       devalue:
         specifier: ^6.0.4
@@ -77,11 +77,10 @@ importers:
   packages/diff: {}
 
   packages/endpoints:
-    dependencies:
-      '@astro-spec/core':
-        specifier: workspace:^
-        version: link:../core
     devDependencies:
+      '@astro-spec/core':
+        specifier: workspace:*
+        version: link:../core
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@types/node@22.20.7)(esbuild@0.27.7)(yaml@2.9.1)
@@ -101,10 +100,13 @@ importers:
 
   packages/openapi:
     dependencies:
-      '@astro-spec/core':
-        specifier: workspace:^
-        version: link:../core
+      zod-to-json-schema:
+        specifier: ^3.25.2
+        version: 3.25.2(zod@4.6.7)
     devDependencies:
+      '@astro-spec/core':
+        specifier: workspace:*
+        version: link:../core
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@types/node@22.20.7)(esbuild@0.27.7)(yaml@2.9.1)
@@ -114,13 +116,16 @@ importers:
 
   packages/toolbar:
     dependencies:
-      '@astro-spec/core':
-        specifier: workspace:^
-        version: link:../core
       devalue:
         specifier: ^6.0.4
         version: 6.0.4
+      zod-to-json-schema:
+        specifier: ^3.25.2
+        version: 3.25.2(zod@4.6.7)
     devDependencies:
+      '@astro-spec/core':
+        specifier: workspace:*
+        version: link:../core
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@types/node@22.20.7)(esbuild@0.27.7)(yaml@2.9.1)
@@ -128,7 +133,7 @@ importers:
   packages/ui:
     devDependencies:
       '@astro-spec/openapi':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../openapi
       astro:
         specifier: ^7.4.14
@@ -136,9 +141,6 @@ importers:
 
   playgrounds/astro-4:
     dependencies:
-      '@astro-spec/core':
-        specifier: workspace:*
-        version: link:../../packages/core
       '@astro-spec/endpoints':
         specifier: workspace:*
         version: link:../../packages/endpoints
@@ -160,9 +162,6 @@ importers:
 
   playgrounds/astro-5:
     dependencies:
-      '@astro-spec/core':
-        specifier: workspace:*
-        version: link:../../packages/core
       '@astro-spec/endpoints':
         specifier: workspace:*
         version: link:../../packages/endpoints
@@ -184,9 +183,6 @@ importers:
 
   playgrounds/astro-6:
     dependencies:
-      '@astro-spec/core':
-        specifier: workspace:*
-        version: link:../../packages/core
       '@astro-spec/endpoints':
         specifier: workspace:*
         version: link:../../packages/endpoints
@@ -208,9 +204,6 @@ importers:
 
   playgrounds/astro-7:
     dependencies:
-      '@astro-spec/core':
-        specifier: workspace:*
-        version: link:../../packages/core
       '@astro-spec/endpoints':
         specifier: workspace:*
         version: link:../../packages/endpoints
@@ -628,8 +621,8 @@ packages:
     resolution: {integrity: sha512-FdS99KzRb4fVUCeMcXcIyUCa6wkUHVyIqFEd1joVERZ+dOVHV77Aq4owRKnfb5LDJ1Ank1ZY+9b0qJG6jGHDIg==}
     engines: {node: ^22.11 || ^24 || >=26}
 
-  '@changesets/changelog-github@2.0.0':
-    resolution: {integrity: sha512-i2c9rub+cYmgzYZ+xc6cFP/mOXRkd0pgcINOdsjC2rVGBWw95Kds7Nfpl9PHIB7QSmTfQdvkThVaUeYsW9tI8w==}
+  '@changesets/changelog-github@2.0.1':
+    resolution: {integrity: sha512-mIHmO9iMRPcdORzrhY1ZwyQ+rPj6PxjzjjidyIhYEYepr4Sqy9cZiVpzPCd5YMywEa3XR2t7BJk5CHVmtCx/DQ==}
     engines: {node: ^22.11 || ^24 || >=26}
 
   '@changesets/cli@3.1.0':
@@ -4726,7 +4719,7 @@ snapshots:
     dependencies:
       '@changesets/types': 7.1.0
 
-  '@changesets/changelog-github@2.0.0':
+  '@changesets/changelog-github@2.0.1':
     dependencies:
       '@changesets/get-github-info': 1.0.1
       '@changesets/types': 7.1.0

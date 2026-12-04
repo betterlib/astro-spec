@@ -106,7 +106,7 @@ const astroSpec = ({
               }),
             ],
             // Both import Astro's virtual modules, which only resolve when Vite bundles them.
-            ssr: { noExternal: ['@astro-spec/core', '@astro-spec/openapi'] },
+            ssr: { noExternal: ['@astro-spec/openapi'] },
           },
         })
         if (command === 'dev') {

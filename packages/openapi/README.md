@@ -9,7 +9,7 @@ Supports Astro 4.15 to 7.x and Node.js 22.12 or newer.
 ## Install
 
 ```sh
-npm install @astro-spec/openapi @astro-spec/core
+npm install @astro-spec/openapi
 ```
 
 ## Usage
@@ -33,11 +33,11 @@ Run `astro dev` and open `/openapi.json`.
 
 Every action is a `POST` operation on `/_actions/<name>`. Its input schema, `accept` type, tag and errors are filled in from your code. Actions defined with plain `defineAction` get their input schema too; nothing in `src/actions` needs to change.
 
-To document the result type and add a summary, wrap the action with `defineSpecAction` from `@astro-spec/core`. It takes the documentation first and then the usual `defineAction` options:
+To document the result type and add a summary, wrap the action with `defineSpecAction` from `@astro-spec/openapi/actions`. It takes the documentation first and then the usual `defineAction` options:
 
 ```ts
 // src/actions/index.ts
-import { defineSpecAction } from '@astro-spec/core'
+import { defineSpecAction } from '@astro-spec/openapi/actions'
 import { ActionError } from 'astro:actions'
 import { z } from 'astro/zod' // or 'astro:schema' on Astro 4
 
@@ -58,6 +58,8 @@ export const server = {
   },
 }
 ```
+
+Besides `summary`, `output` and `errors`, it takes `description` (Markdown), `deprecated` and `tags`. The output schema is documentation only: it is not checked against what the handler returns. Import it from `@astro-spec/openapi/actions`, not the package root: that entry has no Node.js dependencies, so actions still run on runtimes such as Cloudflare Workers.
 
 API routes written with `defineEndpoint` from [`@astro-spec/endpoints`](../endpoints#readme) are added to the same document, after the actions.
 
