@@ -10,6 +10,7 @@
     "includes": [
       "packages/**",
       "playgrounds/**",
+      "scripts/**",
       "!playgrounds/*/openapi.json",
       "!**/*.md",
       "*.ts",

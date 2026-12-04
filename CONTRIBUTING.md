@@ -49,11 +49,13 @@ Keep each change focused and add tests for any new behaviour. If the change affe
 
 ## Releasing (maintainers)
 
-Releases are driven by [Changesets](https://github.com/changesets/changesets). On every push to `main`, the `release` workflow opens or updates a "Version Packages" pull request from the pending changesets. Merging that pull request publishes the changed packages to npm through trusted publishing and creates a tag and GitHub Release per package, such as `@astro-spec/openapi@1.2.0`.
+Versions come from the pending [Changesets](https://github.com/changesets/changesets), and releases run only by hand. Run the `release` workflow from the Actions tab on the branch to release, usually `main`. It applies the changesets, runs the checks, then commits the new versions and changelogs to that branch with a tag per package, such as `@astro-spec/openapi@1.2.0`. Finally it publishes the changed packages to npm through trusted publishing and creates a GitHub Release for each tag. Set the optional `dist_tag` input to publish under another npm dist-tag.
+
+If a run fails after the push, run the workflow again: it skips the versions that are already on npm and the releases that already exist.
 
 Trusted publishing needs each package to exist on npm first. Publish a new package once by hand, then configure its trusted publisher on npmjs.com under **Settings → Trusted publishing → GitHub Actions**, with the workflow file `release.yml`.
 
-For prereleases, run `pnpm changeset pre enter beta` and merge as usual; `pnpm changeset pre exit` ends the series.
+For prereleases, run `pnpm changeset pre enter beta`, commit, and release as usual; `pnpm changeset pre exit` ends the series.
 
 ## License
 

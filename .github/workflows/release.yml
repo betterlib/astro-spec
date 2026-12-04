@@ -1,8 +1,11 @@
 name: release
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dist_tag:
+        description: Optional npm dist-tag override
+        type: string
 
 concurrency:
   group: release
@@ -16,23 +19,28 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
       id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
-          persist-credentials: false
+          fetch-depth: 0
       - uses: ./.github/actions/install
         with:
           node-version: '24'
+      # @changesets/changelog-github looks up the pull request and author of each changeset.
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm run version
       - run: pnpm run ci
       # The packages type-check against each other's built declarations.
       - run: pnpm run build
       - run: pnpm run typecheck
       - run: pnpm run test
-      - uses: changesets/action@v2
-        with:
-          version-script: pnpm run version
-          publish-script: pnpm run release
-        env:
+      - run: bash scripts/release/push.sh
+      - env:
           NPM_CONFIG_REGISTRY: https://registry.npmjs.org
+          DIST_TAG: ${{ inputs.dist_tag }}
+        run: bash scripts/release/publish.sh
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/release/create-release.sh
