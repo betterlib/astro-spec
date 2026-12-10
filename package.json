@@ -23,7 +23,7 @@
     "release:version": "node scripts/release/next-version.js"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.10",
     "@types/node": "^22.20.5",
     "@vitest/coverage-v8": "^5.1.2",
     "semver": "^7.8.6",
